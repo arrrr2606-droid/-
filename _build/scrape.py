@@ -451,7 +451,13 @@ def scrape_zzgt():
 
 def main():
     os.makedirs(DATA, exist_ok=True)
-    items = scrape_umg() + scrape_zzgt()
+    # Шмель добавляется вручную: полный обход UMG и ЗЗГТ не должен его стирать.
+    kept = []
+    raw_path = os.path.join(DATA, "catalog-raw.json")
+    if os.path.exists(raw_path):
+        with open(raw_path, encoding="utf-8") as f:
+            kept = [i for i in json.load(f) if i.get("brand") == "ormast"]
+    items = scrape_umg() + scrape_zzgt() + kept
     out = os.path.join(DATA, "catalog-raw.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(items, f, ensure_ascii=False, indent=2)

@@ -6,3 +6,6 @@
 __pycache__/
 *.pyc
 .tone.png
+
+# Внутренние бухгалтерские сведения не публикуем вместе с сайтом
+1c-odata-bridge/knowledge/

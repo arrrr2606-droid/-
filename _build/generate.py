@@ -51,7 +51,7 @@ NAV = [
 
 # Как достать ключевые параметры из таблицы ТТХ производителя.
 SPEC_KEYS = {
-    "mass": [r"эксплуатационн\w* масс", r"масса снаряж", r"полная масса"],
+    "mass": [r"эксплуатационн\w* масс", r"масса снаряж", r"снаряженн\w*\s+масс", r"полная масса"],
     "power": [r"мощность двигател", r"^(номинальная\s+)?мощность\b"],
     "bucket": [r"вместимость ковша", r"объ[её]м ковша", r"ковш"],
     "depth": [r"глубина копания"],
@@ -1459,7 +1459,10 @@ aria-label="{'Главный экран' if hero_video_mode else 'Фотогра
 
         key_items = []
         for key, label in (("mass", "Эксплуатационная масса"), ("power", "Мощность двигателя")):
-            value = short_value(item["key"].get(key))
+            spec = item["key"].get(key)
+            value = short_value(spec)
+            if key == "mass" and spec and re.search(r"снаряж", spec["name"], re.I):
+                label = "Снаряжённая масса"
             if value:
                 key_items.append(f'<div class="keyspecs__item"><p class="keyspecs__label">{label}</p>'
                                  f'<p class="keyspecs__value">{esc(value["value"])}'

@@ -13074,9 +13074,15 @@
         "group": "Двигатель и гидравлика"
       },
       {
+        "name": "Двигатель",
+        "cells": [
+          "Xinchai A498BT4; Xinchai A498BPG; MMZ 4DT"
+        ]
+      },
+      {
         "name": "Мощность двигателя, кВт (л.с.)",
         "cells": [
-          "35,3–45 (48–61,2)"
+          "35,3–46 (48–62,5)"
         ]
       },
       {
@@ -13088,7 +13094,7 @@
       {
         "name": "Производительность гидравлической системы, л/мин",
         "cells": [
-          "62–65; High Flow до 100"
+          "62–73; High Flow до 100"
         ]
       }
     ],
@@ -13159,15 +13165,15 @@
         "group": "Двигатель и гидравлика"
       },
       {
-        "name": "Мощность двигателя, кВт (л.с.)",
+        "name": "Двигатель",
         "cells": [
-          "55,0 (74,8)"
+          "Xinchai A498BZG; Д243S2"
         ]
       },
       {
-        "name": "Двигатель",
+        "name": "Мощность двигателя, кВт (л.с.)",
         "cells": [
-          "Xinchai A498 BZG; Д243 S2"
+          "55,0–59,6 (74,8–81,0)"
         ]
       },
       {
@@ -13201,6 +13207,123 @@
       {
         "src": "assets/img/machines/ormast/shmel-1150/shmel-1150-2.png",
         "thumb": "assets/img/machines/ormast/shmel-1150/shmel-1150-2-sm.png"
+      }
+    ]
+  },
+  {
+    "brand": "ormast",
+    "category": "mini-pogruzchiki",
+    "categoryTitle": "Мини-погрузчики",
+    "categoryIcon": "loader-front",
+    "slug": "shmel-1250",
+    "name": "Шмель 1250",
+    "title": "Мини-погрузчик Шмель 1250",
+    "source": "https://ormast.ru/catalog/pogruzchiki/mini-pogruzchik-shmel-1250/",
+    "specColumns": [
+      "Шмель 1250"
+    ],
+    "specUnitColumn": false,
+    "specs": [
+      {
+        "group": "Основные характеристики"
+      },
+      {
+        "name": "Номинальная грузоподъемность, кг",
+        "cells": [
+          "1050"
+        ]
+      },
+      {
+        "name": "Номинальная грузоподъемность с балластными грузами (100 кг), кг",
+        "cells": [
+          "1200"
+        ]
+      },
+      {
+        "name": "Снаряженная масса с основным ковшом, кг",
+        "cells": [
+          "3600±100"
+        ]
+      },
+      {
+        "name": "Максимальная скорость движения, км/ч",
+        "cells": [
+          "12"
+        ]
+      },
+      {
+        "name": "Вырывное усилие ковша, кг",
+        "cells": [
+          "2100"
+        ]
+      },
+      {
+        "name": "Вырывное усилие стрелы, кг",
+        "cells": [
+          "2400"
+        ]
+      },
+      {
+        "group": "Двигатель и гидравлика"
+      },
+      {
+        "name": "Двигатель",
+        "cells": [
+          "Д243S2"
+        ]
+      },
+      {
+        "name": "Мощность двигателя, кВт (л.с.)",
+        "cells": [
+          "60,0 (81,6)"
+        ]
+      },
+      {
+        "name": "Тип трансмиссии",
+        "cells": [
+          "гидростатическая"
+        ]
+      },
+      {
+        "name": "Производительность гидравлической системы, л/мин",
+        "cells": [
+          "75"
+        ]
+      },
+      {
+        "name": "Управление стрелой и ковшом",
+        "cells": [
+          "гидравлическое, джойстики"
+        ]
+      }
+    ],
+    "description": {
+      "purpose": [
+        "Многофункциональный погрузчик с бортовым поворотом для погрузки и перемещения материалов, планировки, складских и коммунальных работ.",
+        "Номинальная грузоподъёмность 1050 кг, с балластными грузами 100 кг — 1200 кг."
+      ],
+      "advantages": [
+        "Двигатель Д243S2 мощностью 60 кВт.",
+        "Управление стрелой и ковшом джойстиками.",
+        "Кабина с каркасом FOPS/ROPS, кондиционером и отопителем."
+      ]
+    },
+    "photos": [
+      {
+        "src": "assets/img/machines/ormast/shmel-1250/shmel-1250-2.jpg",
+        "thumb": "assets/img/machines/ormast/shmel-1250/shmel-1250-2-sm.jpg"
+      },
+      {
+        "src": "assets/img/machines/ormast/shmel-1250/shmel-1250-5.jpg",
+        "thumb": "assets/img/machines/ormast/shmel-1250/shmel-1250-5-sm.jpg"
+      },
+      {
+        "src": "assets/img/machines/ormast/shmel-1250/shmel-1250-4.jpg",
+        "thumb": "assets/img/machines/ormast/shmel-1250/shmel-1250-4-sm.jpg"
+      },
+      {
+        "src": "assets/img/machines/ormast/shmel-1250/shmel-1250-3.jpg",
+        "thumb": "assets/img/machines/ormast/shmel-1250/shmel-1250-3-sm.jpg"
       }
     ]
   }
