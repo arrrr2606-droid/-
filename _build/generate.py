@@ -451,7 +451,7 @@ def is_cutout(path, cache):
 
 # --- HTML-блоки --------------------------------------------------------------
 
-ASSET_VERSION = "20261211-snow"
+ASSET_VERSION = "20261211-flakes"
 
 
 def head(cfg, depth, title, description, canonical, extra=""):

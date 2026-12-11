@@ -28,13 +28,37 @@
     var depth = Math.random();
     return {
       x: Math.random() * width,
-      y: anywhere ? Math.random() * height : -8,
-      r: 0.7 + depth * 2.1,
-      vy: 0.35 + depth * 1.1,
-      vx: (Math.random() - 0.5) * 0.3,
+      y: anywhere ? Math.random() * height : -12,
+      r: 3.4 + depth * 3.8,
+      vy: 0.28 + depth * 0.85,
+      vx: (Math.random() - 0.5) * 0.25,
       wobble: Math.random() * Math.PI * 2,
-      alpha: 0.32 + depth * 0.5
+      rot: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.01,
+      alpha: 0.55 + depth * 0.4
     };
+  }
+
+  function drawFlake(flake) {
+    ctx.save();
+    ctx.translate(flake.x, flake.y);
+    ctx.rotate(flake.rot);
+    ctx.globalAlpha = flake.alpha;
+    ctx.lineWidth = Math.max(0.9, flake.r * 0.12);
+    ctx.beginPath();
+    for (var arm = 0; arm < 6; arm++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, flake.r);
+      var at = flake.r * 0.58;
+      var branch = flake.r * 0.32;
+      ctx.moveTo(0, at);
+      ctx.lineTo(branch, at + branch * 0.55);
+      ctx.moveTo(0, at);
+      ctx.lineTo(-branch, at + branch * 0.55);
+    }
+    ctx.stroke();
+    ctx.restore();
   }
 
   function resize() {
@@ -46,8 +70,10 @@
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#ffffff";
-    var count = Math.round(Math.min(100, Math.max(32, width / 18)));
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    var count = Math.round(Math.min(70, Math.max(24, width / 24)));
     if (flakes.length > count) flakes.length = count;
     while (flakes.length < count) flakes.push(makeFlake(true));
   }
@@ -57,19 +83,17 @@
     ctx.clearRect(0, 0, width, height);
     for (var i = 0; i < flakes.length; i++) {
       var flake = flakes[i];
-      flake.wobble += 0.012;
-      flake.x += flake.vx + Math.sin(flake.wobble) * 0.32;
+      flake.wobble += 0.008;
+      flake.rot += flake.spin;
+      flake.x += flake.vx + Math.sin(flake.wobble) * 0.4;
       flake.y += flake.vy;
-      if (flake.y > height + 6) {
+      if (flake.y > height + flake.r) {
         flakes[i] = makeFlake(false);
         continue;
       }
-      if (flake.x < -6) flake.x = width + 6;
-      if (flake.x > width + 6) flake.x = -6;
-      ctx.globalAlpha = flake.alpha;
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      ctx.fill();
+      if (flake.x < -flake.r) flake.x = width + flake.r;
+      if (flake.x > width + flake.r) flake.x = -flake.r;
+      drawFlake(flake);
     }
     requestAnimationFrame(frame);
   }
