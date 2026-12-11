@@ -38,6 +38,8 @@
   "inn": "",
   "ogrn": "",
   "formEndpoint": "https://formspree.io/f/mdaqyojv",
+  "seasonalSnow": true,
+  "seasonalSnowUntil": "2027-01-15",
   "messengers": {
     "whatsapp": "https://wa.me/79177562606",
     "telegram": ""

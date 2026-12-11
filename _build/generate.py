@@ -451,7 +451,7 @@ def is_cutout(path, cache):
 
 # --- HTML-блоки --------------------------------------------------------------
 
-ASSET_VERSION = "20261005-nodiag"
+ASSET_VERSION = "20261211-snow"
 
 
 def head(cfg, depth, title, description, canonical, extra=""):
@@ -608,11 +608,19 @@ def footer(cfg, depth, categories):
 </div>
 </div>
 </footer>
-<script src="{base}assets/js/config.js?v={ASSET_VERSION}"></script>
-<script src="{base}assets/js/site.js?v={ASSET_VERSION}"></script>
+{page_scripts(cfg, base)}
 </body>
 </html>
 """
+
+
+def page_scripts(cfg, base):
+    """Общие скрипты страницы. Снег подключается только пока seasonalSnow включён."""
+    snow = ""
+    if cfg.get("seasonalSnow"):
+        snow = f'\n<script src="{base}assets/js/snow.js?v={ASSET_VERSION}"></script>'
+    return (f'<script src="{base}assets/js/config.js?v={ASSET_VERSION}"></script>\n'
+            f'<script src="{base}assets/js/site.js?v={ASSET_VERSION}"></script>{snow}')
 
 
 def request_form(cfg, form_id, subject, hidden=None, compact=False):
@@ -2108,8 +2116,7 @@ style="color:var(--alpha-green)">{esc(brand['name'])}</a>). Завод впра�
 <p><a class="link-arrow" href="{base}/index.html" style="justify-content:center">На главную</a></p>
 </div>
 </main>
-<script src="{base}/assets/js/config.js?v={ASSET_VERSION}"></script>
-<script src="{base}/assets/js/site.js?v={ASSET_VERSION}"></script>
+{page_scripts(cfg, base + "/")}
 </body>
 </html>
 """)
@@ -2120,6 +2127,8 @@ style="color:var(--alpha-green)">{esc(brand['name'])}</a>). Завод впра�
         payload = json.dumps({
             "phone": cfg["phone"], "phoneHref": cfg["phoneHref"], "email": cfg["email"],
             "formEndpoint": cfg["formEndpoint"],
+            "seasonalSnow": bool(cfg.get("seasonalSnow")),
+            "seasonalSnowUntil": cfg.get("seasonalSnowUntil") or "",
         }, ensure_ascii=False)
         path = os.path.join(ROOT, "assets", "js", "config.js")
         with open(path, "w", encoding="utf-8") as f:

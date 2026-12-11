@@ -2215,13 +2215,30 @@ a.contact-list__value:hover {
   }
 }
 
+/* Новогодний снег. Слой не перехватывает клики. Убирается вместе со snow.js. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}
+
 @media print {
   .header,
   .footer,
   .filters,
   .product__actions,
   .cta,
-  .cookie-banner {
+  .cookie-banner,
+  .snow {
     display: none;
   }
 
